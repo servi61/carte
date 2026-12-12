@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carte de visite</title>
+<script src="data.js"></script>
+<style>
+:root{--bg:#08111d;--card:#0d2340;--gold:#c8a55a;--txt:#fff;--mut:#8497b0;--line:#1b3558}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:20px 16px 40px}
+main{max-width:460px;margin:0 auto}
+.card{background:linear-gradient(160deg,#0f2b4f,#0a1b33);border-radius:28px;padding:24px;position:relative;overflow:hidden}
+.card::before,.card::after{content:"";position:absolute;width:150px;height:14px;background:var(--gold);transform:rotate(-45deg)}
+.card::before{top:34px;left:-36px}.card::after{bottom:34px;right:-36px}
+.top{display:flex;align-items:center;gap:16px}
+.photo{width:36%;aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);object-fit:cover;flex:none;background:#1b3558}
+.badge{flex:1;border:2px solid var(--gold);border-radius:18px;padding:12px;min-width:0}
+.badge small{font-weight:700;letter-spacing:.12em;font-size:.8rem}
+.badge b{display:block;color:var(--gold);font-size:1.5rem;line-height:1.1;margin-top:4px}
+.badge span{font-size:1.15rem;font-weight:600;line-height:1.2}
+h1{font-size:1.7rem;margin-top:22px;line-height:1.15}
+.metier{color:var(--gold);font-size:1.1rem;margin-top:6px;padding-bottom:8px;border-bottom:2px solid var(--gold);display:inline-block}
+.ville{margin-top:12px;color:#dbe4f0}
+.phrase{text-align:center;color:var(--mut);margin:22px 0}
+.actions{display:flex;justify-content:space-around;margin-bottom:22px}
+.actions a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--txt);text-decoration:none;font-weight:600;font-size:.95rem}
+.actions i{width:68px;height:68px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.actions svg{width:28px;height:28px;stroke:var(--bg);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.save{width:100%;padding:18px;border:0;border-radius:18px;background:var(--gold);color:var(--bg);font-size:1.15rem;font-weight:800;cursor:pointer}
+.lien{display:block;margin-top:14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#0b1d36;color:var(--txt);text-decoration:none;font-weight:600;font-size:1.05rem}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="top">
+      <img class="photo" id="photo" alt="">
+      <div class="badge"><small>NFC</small><b>Carte</b><span>de visite</span></div>
+    </div>
+    <h1 id="nom"></h1>
+    <p class="metier" id="metier"></p>
+    <p class="ville" id="ville"></p>
+  </section>
+  <p class="phrase" id="phrase"></p>
+  <nav class="actions">
+    <a id="tel"><i><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i>Appeler</a>
+    <a id="wa" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></i>WhatsApp</a>
+    <a id="mail"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i>Email</a>
+  </nav>
+  <button class="save" id="save" type="button">Enregistrer le contact</button>
+  <div id="liens"></div>
+</main>
+<script>
+const C = window.CARTE;
+document.title = C.nom;
+const $ = id => document.getElementById(id);
+$("photo").src = C.photo; $("photo").alt = C.nom;
+$("nom").textContent = C.nom; $("metier").textContent = C.metier;
+$("ville").textContent = "📍 " + C.ville; $("phrase").textContent = C.phrase;
+$("tel").href = "tel:" + C.telephone;
+$("wa").href = "https://wa.me/" + C.whatsapp;
+$("mail").href = "mailto:" + C.email;
+C.liens.forEach(l => {
+  const a = document.createElement("a");
+  a.className = "lien"; a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+  a.textContent = l.nom; $("liens").appendChild(a);
+});
+$("save").onclick = () => {
+  const [prenom, ...reste] = C.nom.split(" ");
+  const vcf = ["BEGIN:VCARD","VERSION:3.0",
+    `N:${reste.join(" ")};${prenom};;;`,`FN:${C.nom}`,`TITLE:${C.metier}`,
+    `TEL;TYPE=CELL:${C.telephone}`,`EMAIL:${C.email}`,`ADR:;;${C.ville};;;;Maroc`,
+    ...C.liens.map(l => `URL:${l.url}`),"END:VCARD"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([vcf], {type:"text/vcard"}));
+  a.download = C.nom.replace(/\s+/g,"_") + ".vcf"; a.click();
+};
+</script>
+</body>
+</html>
