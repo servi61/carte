@@ -1,14 +1,14 @@
 // ===== BDDEL GHIR HNA =====
 // Ma tmess 7ta 7aja f index.html. Be3d ma tbeddel, 3awd upload dossier f Netlify.
 window.CARTE = {
-  nom: "Elbachir Houthout",
-  metier: "Technicien Génie Civil",
-  ville: "Guelmim",
+  nom: "Mohamed Houthout",
+  metier: "Métier artisanal",
+  ville: "AGADIR",
   phrase: "Disponible par téléphone et WhatsApp.",
-  photo: "photo.jpg",              // 7ott tswira dyalk b had smiya f nfs dossier
-  telephone: "+212666537006",      // BDDEL: b format international
-  whatsapp: "212666537006",        // BDDEL: bla + w bla espaces
-  email: "elbachirhouthout0@gmail.com",      // BDDEL
+  photo: "https://i.ibb.co/JjPYtXdq/aa.webp",              // 7ott tswira dyalk b had smiya f nfs dossier
+  telephone: "+212662510839",      // BDDEL: b format international
+  whatsapp: "212662510839",        // BDDEL: bla + w bla espaces
+  email: "mouhmedtarasst@gmail.com",      // BDDEL
   liens: [
     { nom: "Instagram", url: "https://instagram.com/TON_COMPTE" }
     // Zid hna ila bghiti, mthal:
