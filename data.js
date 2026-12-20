@@ -7,7 +7,7 @@ window.CARTE = {
   phrase: "Disponible par téléphone et WhatsApp.",
   photo: "https://i.ibb.co/JjPYtXdq/aa.webp",              // 7ott tswira dyalk b had smiya f nfs dossier
   telephone: "+212667076016",      // BDDEL: b format international
-  whatsapp: "+212667627355",        // BDDEL: bla + w bla espaces
+  whatsapp: "212667627355",        // BDDEL: bla + w bla espaces
   email: "mouhmedtarasst@gmail.com",      // BDDEL
   liens: [
     { nom: "Instagram", url: "https://instagram.com/TON_COMPTE" }
